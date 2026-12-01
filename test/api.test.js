@@ -36,6 +36,14 @@ function jsonBody(value) {
   return { method: 'POST', body: JSON.stringify(value) }
 }
 
+test('reports a healthy API and service name', async () => {
+  const url = await startApi()
+  const health = await api(url, '/api/health', {}, null)
+
+  assert.equal(health.response.status, 200)
+  assert.deepEqual(health.body, { status: 'ok', service: 'NeeruTurn Backend' })
+})
+
 afterEach(async () => {
   await Promise.all(servers.splice(0).map(({ server, db }) => new Promise((resolve) => {
     server.close(() => {

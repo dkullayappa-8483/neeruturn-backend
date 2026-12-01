@@ -181,7 +181,7 @@ export function createApp(db) {
   app.get('/api/health', (req, res) => {
     try {
       db.prepare('SELECT 1').get()
-      res.json({ status: 'ok' })
+      res.json({ status: 'ok', service: 'NeeruTurn Backend' })
     } catch {
       res.status(503).json({ error: 'Database is unavailable.' })
     }
